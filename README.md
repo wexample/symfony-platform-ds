@@ -1,6 +1,6 @@
 # symfony-platform-ds
 
-Version: 2.1.27
+Version: 2.1.28
 
 Design-system screens of symfony-platform: what every application of the kind shows its visitors, starting with a contact form
 
