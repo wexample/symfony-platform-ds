@@ -1,7 +1,7 @@
 {
   "name": "wexample/symfony-platform-ds",
   "description": "Design-system screens of symfony-platform: what every application of the kind shows its visitors, starting with a contact form",
-  "version": "2.1.34",
+  "version": "2.1.35",
   "type": "library",
   "license": "MIT",
   "autoload": {
@@ -19,7 +19,7 @@
     "php": ">=8.5",
     "symfony/validator": "^7.4 || ^8.0",
     "wexample/symfony-design-system": ">=61.0.0",
-    "wexample/symfony-forms": ">=23.0.0",
+    "wexample/symfony-forms": ">=24.0.0",
     "wexample/symfony-helpers": ">=20.0.0",
     "wexample/symfony-loader": ">=37.0.0",
     "wexample/symfony-mail": ">=5.0.0",
