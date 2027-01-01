@@ -25,7 +25,25 @@ It grants nothing. Each page keeps its own right, and a reader sees the pages th
 ] : [] } -%}
 ```
 
-On those pages the dashboard layout draws the administration's navigation, as the application chose to draw a section's (`layout_section_navigation`): tabs under the header, or the side menu, its way back to the site first. An application wanting another frame there — the whole width, its menu down the side — asks `section_navigation()` in its layout.
+### What it is drawn on
+
+A page of the administration extends `@WexampleSymfonyDesignSystemBundle/layouts/admin_or_private.html.twig`, in this package as in any other declaring one. It is the application's `front/layouts/admin` where it ships one, its `front/layouts/private` otherwise. An application whose private pages are already a tool — a dashboard, its menu down the side — has nothing to add; one whose private pages wear its public site's frame writes the other, on the dashboard rather than on its site:
+
+```twig
+{%- extends '@WexampleSymfonyDesignSystemBundle/layouts/dashboard/layout.html.twig' -%}
+
+{%- set layout_section_navigation = 'menu' -%}
+{%- set layout_usages = { skin: 'basic', fonts: 'system' } -%}
+
+{%- block layout_config -%}
+    {{- render_pass.layoutRenderNode.setDefaultView(_self) -}}
+    {{ parent() }}
+{%- endblock -%}
+```
+
+with its `layout.ts` starting the application and its `layout.scss` using the dashboard's. `layout_usages` is the back office's own theme (symfony-design-system, *theme axes*). The site's layouts hold nothing about the administration.
+
+The dashboard draws the administration's navigation as the layout chose to draw a section's (`layout_section_navigation`): tabs under the header, or the side menu, its way back to the site first.
 
 ## The contact form
 

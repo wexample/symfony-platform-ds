@@ -1,6 +1,6 @@
 # symfony-platform-ds
 
-Version: 4.0.0
+Version: 4.0.1
 
 Design-system screens of symfony-platform: what every application of the kind shows its visitors, starting with a contact form
 
