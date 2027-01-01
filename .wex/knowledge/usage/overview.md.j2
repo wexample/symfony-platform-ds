@@ -1,4 +1,31 @@
-`wexample/symfony-platform-ds` holds the screens every application built on symfony-platform shows its visitors. For now, a contact form.
+`wexample/symfony-platform-ds` holds the screens every application built on symfony-platform has: the administration it is run from, and a contact form for its visitors.
+
+## The administration
+
+```yaml
+wexample_symfony_platform_ds:
+  administration:
+    path: admin
+```
+
+gathers at `/{_locale}/admin` (`administration_index`) the pages declaring themselves of it, whatever package they come from:
+
+```php
+#[MenuItem(MenuItem::GROUP_ADMIN, 20)]
+```
+
+The attribute is symfony-design-system's: a package declares its pages without depending on this one. Their addresses move under the path — `/accounts` to `/admin/accounts` —, with every other page of the same controller, out of the search engines, so that one rule of `access_control` covers them. What a program reaches (`/_…`) stays where it is. Unset, there is no administration, and each page stays at the address its package gave it.
+
+It grants nothing. Each page keeps its own right, and a reader sees the pages they may open: a writer has the articles where an administrator has the accounts too, and someone with none has no administration at all. `administration_url()` is null for them:
+
+{% raw %}```twig
+{%- set administration = administration_url() -%}
+{%- include '@WexampleSymfonyUserDsBundle/partials/user_menu.html.twig' with { items_admin: administration ? [
+    { icon: 'ph:bold/gear-six', label: 'WexampleSymfonyPlatformDsBundle.common.administration::label' | trans, href: administration },
+] : [] } -%}
+```{% endraw %}
+
+On those pages the dashboard layout draws the administration's navigation, as the application chose to draw a section's (`layout_section_navigation`): tabs under the header, or the side menu, its way back to the site first. An application wanting another frame there — the whole width, its menu down the side — asks `section_navigation()` in its layout.
 
 ## The contact form
 

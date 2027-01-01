@@ -4,6 +4,7 @@ services:
         autoconfigure: true
         public: false
         bind:
+            $administrationPath: '%wexample_symfony_platform_ds.administration.path%'
             $contactRecipient: '%wexample_symfony_platform_ds.contact.recipient%'
 
     Wexample\SymfonyPlatformDs\Controller\:
@@ -11,4 +12,11 @@ services:
         tags: ['controller.service_arguments']
 
     Wexample\SymfonyPlatformDs\:
-        resource: '../../{Form,Service}'
+        resource: '../../{Form,Service,Twig}'
+
+    # Inside symfony-translations' loader (priority 0): the language comes first.
+    Wexample\SymfonyPlatformDs\Routing\AdministrationRouteLoader:
+        decorates: routing.loader
+        decoration_priority: 10
+        arguments:
+            $inner: '@.inner'

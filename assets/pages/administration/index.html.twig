@@ -1,0 +1,15 @@
+{%- extends '@front/layouts/private/layout.html.twig' -%}
+
+{%- set page_show_title = true -%}
+
+{#- The pages of the administration, each told as it tells itself. -#}
+{%- block page_body -%}
+    <div class="grid grid--3">
+        {%- for page in menu_group_pages('admin') -%}
+            <a class="block block--padded block--link" href="{{ path(page.route) }}">
+                <span class="block--link-icon">{{ icon(page.icon) }}</span>
+                <span class="block--link-title">{{ page.label | trans }}</span>
+            </a>
+        {%- endfor -%}
+    </div>
+{%- endblock -%}
